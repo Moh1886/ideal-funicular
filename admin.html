@@ -1,0 +1,110 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">لوحة التحكم - ذكرى طيبة</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/crypto-js/4.1.1/crypto-js.min.js"></script>
+<script src="js/config.js"></script>
+<script src="js/firebase-data.js"></script>
+</head>
+<body>
+<div class="site-header">
+  <div class="container">
+    <h1>لوحة التحكم</h1>
+    <div class="subtitle">إدارة صفحات الذكرى</div>
+    <div class="lang-switch">
+      <button onclick="setLang(currentLang()==='ar'?'en':'ar')">
+        <span id="langToggle">English</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="margin-top:30px;">
+
+<div id="loginBox" class="login-box card">
+  <h2 class="card-title" data-tkey="adminLogin">دخول لوحة التحكم</h2>
+  <input type="password" id="passwordInput" class="form-group" placeholder="كلمة المرور" style="width:100%;padding:10px 14px;border:1px solid var(--border);border-radius:8px;font-size:1rem;">
+  <button class="btn btn-primary" onclick="doLogin()" style="width:100%">دخول</button>
+  <div id="loginError" class="error-msg"></div>
+</div>
+
+<div id="dashboardBox" style="display:none;">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:20px;">
+    <div>
+      <h2 id="memorialsCount">عدد صفحات الذكرى: 0</h2>
+    </div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <button class="btn btn-outline btn-sm" onclick="exportData()">📥 تصدير</button>
+      <button class="btn btn-outline btn-sm" onclick="importData()">📤 استيراد</button>
+      <button class="btn btn-danger btn-sm" onclick="logout()">تسجيل الخروج</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title">قائمة المتوفين</h2>
+    <div class="table-wrap">
+      <table>
+        <thead><tr>
+          <th>الاسم</th><th>الميلاد</th><th>الوفاة</th><th>الرابط</th><th>تعديل</th><th>حذف</th>
+        </tr></thead>
+        <tbody id="memorialsTable">
+          <tr><td colspan="6" style="text-align:center;color:#999;">جاري التحميل...</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:16px;">
+      <button class="btn btn-primary" onclick="showForm({})">+ إضافة متوفي جديد</button>
+    </div>
+  </div>
+
+  <div id="formBox" class="card" style="display:none;">
+    <h2 class="card-title" id="formTitle">إضافة متوفي جديد</h2>
+    <div class="form-group">
+      <label for="nameInput">الاسم الكامل *</label>
+      <input type="text" id="nameInput" placeholder="مثال: أحمد محمد علي">
+    </div>
+    <div class="form-group">
+      <label for="birthInput">تاريخ الميلاد</label>
+      <input type="text" id="birthInput" placeholder="مثال: 1950">
+    </div>
+    <div class="form-group">
+      <label for="deathInput">تاريخ الوفاة</label>
+      <input type="text" id="deathInput" placeholder="مثال: 2024">
+    </div>
+    <div class="form-group">
+      <label for="bioInput">نبذة عن المتوفي</label>
+      <textarea id="bioInput" placeholder="اكتب نبذة قصيرة عن المتوفي..."></textarea>
+    </div>
+    <div class="form-group">
+      <label for="photoInput">رابط الصورة (اختياري)</label>
+      <input type="url" id="photoInput" placeholder="https://example.com/photo.jpg">
+    </div>
+    <div class="form-group">
+      <label for="messageInput">رسالة مخصصة (اختياري)</label>
+      <textarea id="messageInput" placeholder="رسالة تود إضافتها في الصفحة..."></textarea>
+    </div>
+    <div style="display:flex;gap:8px;">
+      <button class="btn btn-primary" onclick="submitForm()">💾 حفظ</button>
+      <button class="btn btn-outline" onclick="hideForm()">إلغاء</button>
+    </div>
+  </div>
+</div>
+
+</div>
+
+<div class="site-footer">
+  <div class="container">
+    ذكرى طيبة - صفحة ذكرى للمتوفين بالقرآن والدعاء
+  </div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>

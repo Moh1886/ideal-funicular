@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title id="pageTitle">صفحة ذكرى</title>
+<meta property="og:title" content="صفحة ذكرى">
+<meta property="og:description" content="الفاتحة والذكر والدعاء">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="css/style.css">
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+<script src="js/config.js"></script>
+<script src="js/firebase-data.js"></script>
+</head>
+<body>
+<div class="site-header">
+  <div class="container">
+    <h1 id="headerTitle">🕊️ ذكرى طيبة</h1>
+    <div class="subtitle">الفاتحة والذكر والدعاء</div>
+    <div class="lang-switch">
+      <button id="langToggle" onclick="switchLang()">English</button>
+    </div>
+  </div>
+</div>
+
+<div class="container" style="margin-top:30px;">
+
+<div id="errorMsg" style="display:none;text-align:center;padding:60px 20px;">
+  <div style="font-size:3rem;margin-bottom:16px;">😔</div>
+  <h2>لم يتم العثور على الصفحة</h2>
+  <p style="color:var(--text-muted);">الرابط غير صحيح أو تم حذف الصفحة</p>
+  <a href="index.html" class="btn btn-primary" style="margin-top:16px;">العودة للصفحة الرئيسية</a>
+</div>
+
+<div id="memorialContent" style="display:none;">
+
+  <div class="card" style="text-align:center;">
+    <div id="personPhotoWrap">
+      <img id="personPhoto" src="" alt="" style="width:120px;height:120px;border-radius:50%;object-fit:cover;margin:0 auto 16px;border:3px solid var(--gold);">
+    </div>
+    <div class="deco-line">﷽</div>
+    <div class="person-name" id="personName"></div>
+    <div class="person-dates" id="personDates"></div>
+    <div class="person-bio" id="personBio"></div>
+    <div id="customMessage" style="font-style:italic;color:var(--primary);margin:16px 0;font-size:1.1rem;"></div>
+  </div>
+
+  <div style="text-align:center;margin:16px 0;">
+    <a id="shareLink" href="#" target="_blank" class="btn btn-outline">📤 مشاركة عبر واتساب</a>
+    <button class="btn btn-outline" style="margin-right:8px;" onclick="navigator.clipboard.writeText(window.location.href).then(function(){var t=document.getElementById('toast');if(!t){t=document.createElement('div');t.className='toast';t.id='toast';document.body.appendChild(t)}t.textContent='تم نسخ الرابط!';t.classList.add('show');setTimeout(function(){t.classList.remove('show')},3000)})">🔗 نسخ الرابط</button>
+  </div>
+
+  <div class="card">
+    <div class="deco-line">﷽</div>
+    <h2 class="card-title" style="text-align:center;">📖 القرآن الكريم</h2>
+    <p style="text-align:center;color:var(--text-muted);margin-bottom:16px;">اقرأ وأهدِ ثواب القراءة لروح المتوفي</p>
+    <div id="quranContainer"></div>
+  </div>
+
+  <div class="card">
+    <h2 class="card-title" style="text-align:center;">🤲 الأدعية والأذكار</h2>
+    <p style="text-align:center;color:var(--text-muted);margin-bottom:16px;">ادعو له بالرحمة والمغفرة</p>
+
+    <div class="dhikr-card" id="dhikr1">
+      <div class="dhikr-text">اللهم اغفر له وارحمه</div>
+      <div class="dhikr-meaning"></div>
+    </div>
+    <div class="dhikr-card" id="dhikr2">
+      <div class="dhikr-text">الفاتحة على روحه</div>
+      <div class="dhikr-meaning"></div>
+    </div>
+    <div class="dhikr-card" id="dhikr3">
+      <div class="dhikr-text">اللهم اجعله في جنات النعيم</div>
+      <div class="dhikr-meaning"></div>
+    </div>
+    <div class="dhikr-card">
+      <div class="dhikr-text">إنا لله وإنا إليه راجعون</div>
+      <div class="dhikr-meaning"></div>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin:30px 0;">
+    <a href="index.html" class="btn btn-outline">🏠 الصفحة الرئيسية</a>
+  </div>
+
+</div>
+
+</div>
+
+<div class="site-footer">
+  <div class="container">ذكرى طيبة - الفاتحة والذكر والدعاء للمتوفين</div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script src="js/memorial.js"></script>
+</body>
+</html>
