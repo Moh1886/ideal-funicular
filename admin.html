@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -50,15 +50,53 @@
     <div class="table-wrap">
       <table>
         <thead><tr>
-          <th>الاسم</th><th>الميلاد</th><th>الوفاة</th><th>الرابط</th><th>تعديل</th><th>حذف</th>
+          <th>الاسم</th><th>الميلاد</th><th>الوفاة</th><th style="background:rgba(201, 168, 76, 0.1);color:var(--primary-dark);">تحميل ملف HTML</th><th>الرابط</th><th>تعديل</th><th>حذف</th>
         </tr></thead>
         <tbody id="memorialsTable">
-          <tr><td colspan="6" style="text-align:center;color:#999;">جاري التحميل...</td></tr>
+          <tr><td colspan="7" style="text-align:center;color:#999;">جاري التحميل...</td></tr>
         </tbody>
       </table>
     </div>
     <div style="margin-top:16px;">
       <button class="btn btn-primary" onclick="showForm({})">+ إضافة متوفي جديد</button>
+    </div>
+  </div>
+
+  <!-- GitHub Publishing Guide (Dynamic and Beautiful Step-by-Step Widget) -->
+  <div class="github-guide-card card">
+    <div class="github-guide-title">
+      <span>📖</span> <span data-tkey="githubGuide">شرح النشر على استضافة GitHub Pages المجانية</span>
+    </div>
+    
+    <div class="github-step">
+      <span class="github-step-number">1</span>
+      <div class="github-step-title">قم بإنشاء مستودع (Repository) على GitHub</div>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:4px;">اذهب إلى موقع <a href="https://github.com/new" target="_blank" style="text-decoration:underline;color:var(--primary);font-weight:bold;">GitHub.com</a> وسجل دخولك، ثم أنشئ مستودعاً جديداً باسم <code>memorial</code> (أو أي اسم تختاره)، واجعله عاماً (<strong>Public</strong>) ثم اضغط <strong>Create repository</strong>.</p>
+    </div>
+    
+    <div class="github-step">
+      <span class="github-step-number">2</span>
+      <div class="github-step-title">تفعيل استضافة GitHub Pages للمشروع</div>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:4px;">داخل مستودعك الجديد على GitHub، انتقل لعلامة التبويب <strong>Settings</strong> > ثم <strong>Pages</strong> من القائمة الجانبية اليسرى. تحت خيار <em>Build and deployment</em>، تأكد من اختيار <strong>Deploy from a branch</strong>، ثم حدد الفرع <strong>main</strong> (أو <strong>master</strong>) ومجلد <code>/ (root)</code> ثم اضغط <strong>Save</strong>.</p>
+    </div>
+    
+    <div class="github-step">
+      <span class="github-step-number">3</span>
+      <div class="github-step-title">رفع ملفات التصاميم والتأثيرات (مرة واحدة فقط)</div>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:4px;">في الصفحة الرئيسية للمستودع، اضغط على <strong>Add file</strong> > <strong>Upload files</strong>. وقم برفع المجلدات التالية من ملفات مشروعك الحالي لكي تعمل صفحات المتوفين بالثيمات والتصميم الكامل:</p>
+      <ul style="margin-right:24px;margin-top:4px;color:var(--text-muted);font-size:0.9rem;list-style-type:square;line-height:1.6;">
+        <li>مجلد <code>css/</code> (يحتوي على تنسيقات style.css والخطوط الفاخرة)</li>
+        <li>مجلد <code>js/</code> (يحتوي على كود تشغيل القرآن والتفسير memorial.js وملف الإعدادات config.js)</li>
+      </ul>
+    </div>
+    
+    <div class="github-step">
+      <span class="github-step-number">4</span>
+      <div class="github-step-title">رفع الملف المستقل للروح الطاهرة</div>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-top:4px;">اضغط على زر <strong>تحميل ملف HTML المستقل</strong> باللون البنفسجي لأي متوفى في الجدول بالأعلى. قم برفع هذا الملف الذي قمت بتحميله (مثال: <code>ahmed.html</code>) مباشرة في المستودع. بعد ثوانٍ معدودة، سيكون الرابط المباشر والنهائي للمشاركة هو:</p>
+      <div class="github-code-block" style="text-align:center;font-weight:bold;color:#2ecc71;">
+        https://<span style="color:#e8d48b;">YourGitHubUsername</span>.github.io/memorial/<span style="color:#fff;">ahmed.html</span>
+      </div>
     </div>
   </div>
 

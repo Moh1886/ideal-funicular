@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
@@ -53,30 +53,39 @@
 
   <div class="card">
     <div class="deco-line">﷽</div>
-    <h2 class="card-title" style="text-align:center;">📖 القرآن الكريم</h2>
-    <p style="text-align:center;color:var(--text-muted);margin-bottom:16px;">اقرأ وأهدِ ثواب القراءة لروح المتوفي</p>
-    <div id="quranContainer"></div>
+    <h2 class="card-title" style="text-align:center;">📖 القرآن الكريم كاملاً</h2>
+    <p style="text-align:center;color:var(--text-muted);margin-bottom:16px;" id="quranSubtitle">اقرأ واستمع للقرآن الكريم كاملاً وتصفح التفسير الميسر للآيات</p>
+    
+    <div class="quran-selector-wrap">
+      <div class="quran-select-container">
+        <input type="text" id="quranSearch" class="quran-search-input" placeholder="🔍 ابحث عن سورة بالاسم..." onfocus="showSurahDropdown()" oninput="filterSurahs()">
+        <div id="surahDropdown" class="surah-dropdown-list"></div>
+      </div>
+    </div>
+
+    <div id="quranActiveView">
+      <div class="empty-state" style="padding: 40px 20px;">
+        <div class="icon" style="font-size: 2.5rem; color: var(--gold);">📖</div>
+        <p style="font-weight: bold; color: var(--primary-dark); margin-top: 10px;" id="selectSurahPrompt">اختر سورة من المصحف الشريف للبدء في القراءة والاستماع</p>
+      </div>
+    </div>
   </div>
 
   <div class="card">
-    <h2 class="card-title" style="text-align:center;">🤲 الأدعية والأذكار</h2>
-    <p style="text-align:center;color:var(--text-muted);margin-bottom:16px;">ادعو له بالرحمة والمغفرة</p>
+    <h2 class="card-title" style="text-align:center;">🤲 الأدعية والأذكار التفاعلية</h2>
+    <p style="text-align:center;color:var(--text-muted);margin-bottom:16px;">ادعو له بالرحمة والمغفرة وشارك بالذكر والتسبيح</p>
 
-    <div class="dhikr-card" id="dhikr1">
-      <div class="dhikr-text">اللهم اغفر له وارحمه</div>
-      <div class="dhikr-meaning"></div>
+    <div class="azkar-tabs-container">
+      <button class="azkar-tab-btn active" onclick="switchAzkarTab('deceased')" id="tab_deceased">🤲 أدعية للمتوفى</button>
+      <button class="azkar-tab-btn" onclick="switchAzkarTab('morning')" id="tab_morning">🌅 أذكار الصباح</button>
+      <button class="azkar-tab-btn" onclick="switchAzkarTab('evening')" id="tab_evening">🌃 أذكار المساء</button>
+      <button class="azkar-tab-btn" onclick="switchAzkarTab('tasbih')" id="tab_tasbih">📿 تسبيح واستغفار</button>
     </div>
-    <div class="dhikr-card" id="dhikr2">
-      <div class="dhikr-text">الفاتحة على روحه</div>
-      <div class="dhikr-meaning"></div>
-    </div>
-    <div class="dhikr-card" id="dhikr3">
-      <div class="dhikr-text">اللهم اجعله في جنات النعيم</div>
-      <div class="dhikr-meaning"></div>
-    </div>
-    <div class="dhikr-card">
-      <div class="dhikr-text">إنا لله وإنا إليه راجعون</div>
-      <div class="dhikr-meaning"></div>
+
+    <div id="azkarContainer"></div>
+
+    <div class="azkar-global-controls">
+      <button class="btn btn-outline" onclick="resetAllAzkarCounters()" id="resetCountersBtn">🔄 إعادة ضبط العدادات</button>
     </div>
   </div>
 
@@ -89,10 +98,23 @@
 </div>
 
 <div class="site-footer">
-  <div class="container">ذكرى طيبة - الفاتحة والذكر والدعاء للمتوفين</div>
+  <div class="container">ذكرى طيبة - القرآن الكريم كاملاً والذكر والدعاء للمتوفين</div>
 </div>
 
 <div id="toast" class="toast"></div>
+
+<!-- Tafsir Drawer Panel -->
+<div id="tafsirOverlay" class="tafsir-drawer-overlay" onclick="closeTafsirDrawer()"></div>
+<div id="tafsirDrawer" class="tafsir-drawer">
+  <div class="tafsir-drawer-header">
+    <span class="tafsir-drawer-title" id="tafsirHeaderTitle">التفسير الميسر</span>
+    <button class="tafsir-drawer-close" onclick="closeTafsirDrawer()">✕</button>
+  </div>
+  <div class="tafsir-drawer-body">
+    <div class="tafsir-ayah-original" id="tafsirAyahText">الآية الكريمة</div>
+    <div class="tafsir-text-content" id="tafsirTextContent">جاري جلب التفسير الميسر للآية...</div>
+  </div>
+</div>
 
 <script src="js/memorial.js"></script>
 </body>
